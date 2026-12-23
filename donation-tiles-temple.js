@@ -15,10 +15,10 @@ window.donationForms = {
     // },
     "kbm-festival": {
         label: "",
-        tagline: "Celebrate Vaikuntha Ekadasi & Gita Jayanthi with devotion",
-        description: "Celebrate Vaikuntha Ekadasi & Gita Jayanthi filled with devotion and spiritual festivities",
+        tagline: "Celebrate New Year 2027 with devotion",
+        description: "Begin the New Year on January 1, 2027 with the blessings of Sri Krishna Balaram. Sponsor a seva for the day's festivities.",
         price: "",
-        img: "https://secure.kbmandir.org/neon/resource/ihf/images/Vaikuntha%20Ekadasi%202026%20landscape.png",
+        img: "https://secure.kbmandir.org/neon/resource/ihf/images/NewYear2027-Flyer.jpg",
         vpf: "https://secure.kbmandir.org/forms/kbm-festival-seva-vpf",
         ihf: "https://secure.kbmandir.org/forms/kbm-festival-seva-ihf",
         bgColor: "#FFE5B4",
