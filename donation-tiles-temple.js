@@ -18,7 +18,7 @@ window.donationForms = {
         tagline: "Celebrate New Year 2027 with devotion",
         description: "Begin the New Year on January 1, 2027 with the blessings of Sri Krishna Balaram. Sponsor a seva for the day's festivities.",
         price: "",
-        img: "https://secure.kbmandir.org/neon/resource/ihf/images/NewYear2027-Flyer.jpg",
+        img: "https://secure.kbmandir.org/neon/resource/ihf/images/NewYear2027-Flyer-Landscape.jpg",
         vpf: "https://secure.kbmandir.org/forms/kbm-festival-seva-vpf",
         ihf: "https://secure.kbmandir.org/forms/kbm-festival-seva-ihf",
         bgColor: "#FFE5B4",
