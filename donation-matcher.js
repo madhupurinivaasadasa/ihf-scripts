@@ -8,13 +8,13 @@ var vpfEmployerList = [
     "Electronic Arts", "Esurance", "Etsy",
     "Genworth", "Genworth Financial",
     "Hewlett Packard Enterprise Foundation", "HPI",
-    "IBM", "Intel", "Intuitive Foundation",
+    "IBM", "Intel", "Intuitive Foundation", "Intuitive Surgical", "Intuitive Surgicals",
     "Juniper", "Lam Research", "LexisNexis", "LinkedIn",
     "McAfee", "Microsoft", "Morgan Stanley",
     "NetApp", "Oracle", "Palo Alto Networks", "PayPal", "Pfizer",
     "PlayStation Cares", "Pure Storage",
     "Qualcomm", "Roblox", "Samsung", "SAP", "Solidigm", "Splunk", "Symantec",
-    "UHG", "Unum", "Veeva", "Veritas", "VISA", "Wells Fargo", "Yahoo"
+    "UHG", "Unum", "Veeva", "Veritas", "VISA", "Wells Fargo", "Yahoo", "Zoom"
 ];
 
 var matchingSupportedList = [
