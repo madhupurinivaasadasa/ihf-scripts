@@ -62,11 +62,15 @@ function isMatchingSupported(name) {
     return listMatchEmployers(name, matchingSupportedList);
 }
 
+function isVpfOnlyEmployer(name) {
+    return isVpfMatch(name) && !isMatchingSupported(name);
+}
+
 function getMatchTier(name) {
     if (!name || !name.trim()) return "none";
-    // Shared employers (e.g. Apple) are on both lists — prefer IHF/matching tier.
+    // VPF list is for VPF-only employers; overlap + IHF list → default matching (IHF) tier.
+    if (isVpfOnlyEmployer(name)) return "vpf";
     if (isMatchingSupported(name)) return "matching";
-    if (isVpfMatch(name)) return "vpf";
     return "none";
 }
 
