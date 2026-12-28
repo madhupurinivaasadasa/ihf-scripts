@@ -64,8 +64,9 @@ function isMatchingSupported(name) {
 
 function getMatchTier(name) {
     if (!name || !name.trim()) return "none";
-    if (isVpfMatch(name)) return "vpf";
+    // Shared employers (e.g. Apple) are on both lists — prefer IHF/matching tier.
     if (isMatchingSupported(name)) return "matching";
+    if (isVpfMatch(name)) return "vpf";
     return "none";
 }
 
