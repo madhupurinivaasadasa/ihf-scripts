@@ -54,7 +54,7 @@ bash minify.sh
 - `donation-matcher.js` reads that, renders hero + grid of `<a class="tile">` cards
 - First-time visitors: employer input auto-opens on hero tile (saves a click)
 - Employer stored in cookie + localStorage, persists across sessions
-- VPF employers route to `-vpf` form URLs, others to `-ihf` URLs
+- **VPF-only** employers (on `vpfEmployerList` but not `matchingSupportedList`) use `-vpf` form URLs; overlap and IHF-list employers use `-ihf` (see `getMatchTier` / `isVpfOnlyEmployer` in `donation-matcher.js`). Keep lists aligned with `crm_python/data/matching_companies/` — full doc: `crm_python/docs/EMPLOYER_MATCH.md`.
 - `data-theme="vpf"/"ihf"` set on `<body>` for per-employer hover styling
 - In iframe mode, posts `donationPageHeight` messages to parent for auto-resize
 
