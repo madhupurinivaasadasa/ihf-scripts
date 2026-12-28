@@ -1,31 +1,8 @@
 function getDonationForms() { return window.donationForms || {}; }
 
-var vpfEmployerList = [
-    "Adobe", "AMD", "Applied Materials", "Atlassian", "Broadcom", "ByteDance",
-    "Cadence", "Cadence Design Systems",
-    "Cisco", "Cisco Systems",
-    "Cloudera", "Coupa Software", "Dell", "DIRECTV", "DocuSign",
-    "Electronic Arts", "Esurance", "Etsy",
-    "Genworth", "Genworth Financial",
-    "Hewlett Packard Enterprise Foundation", "HPI",
-    "IBM", "Intel", "Intuitive Foundation", "Intuitive Surgical", "Intuitive Surgicals",
-    "Juniper", "Lam Research", "LexisNexis", "LinkedIn",
-    "McAfee", "Microsoft", "Morgan Stanley",
-    "NetApp", "Oracle", "Palo Alto Networks", "PayPal", "Pfizer",
-    "PlayStation Cares", "Pure Storage",
-    "Qualcomm", "Roblox", "Samsung", "SAP", "Solidigm", "Splunk", "Symantec",
-    "UHG", "Unum", "Veeva", "Veritas", "VISA", "Wells Fargo", "Yahoo", "Zoom"
-];
+var vpfEmployerList = ["Adobe", "AMD", "Ameriprise", "Apple", "Applied Materials", "Broadcom", "ByteDance", "Cadence", "Ciena", "Cisco", "Clorox", "Cloudera", "Coupa Software", "Dell", "DIRECTV", "DocuSign", "Dolby", "eBay", "Equinix", "GE", "Genentech", "Genworth", "Gilead", "Google", "HPE", "HPI", "Humana", "IBM", "Intel", "Intuit", "Intuitive Foundation", "Juniper", "KLA", "Lam Research", "LexisNexis Risk", "LinkedIn", "Marvell Technology", "Microsoft", "Morgan Stanley", "NetApp", "Netflix", "Nutanix", "NVIDIA", "Okta", "Oracle", "Palo Alto Networks", "PayPal", "Pfizer", "PlayStation Cares", "Pure Good", "Pure Storage", "Roblox", "Salesforce", "Samsung", "SAP", "ServiceNow", "Solidigm", "Synopsys", "T-Mobile", "Veeva", "Veritas", "Visa", "Wells Fargo", "Yahoo", "Zoom"];
 
-var matchingSupportedList = [
-    "Apple", "Autodesk", "BlackRock", "Ciena", "Delta Dental",
-    "Dropbox", "eBay", "Equinix", "F5", "FalconX",
-    "Gilead", "Google", "Indeed", "Intuit", "Kaiser",
-    "Keysight", "KLA", "McKesson", "Medtronic", "Netflix",
-    "NVIDIA", "Okta", "Salesforce", "ServiceNow",
-    "Synopsys", "T-Mobile", "TE Connectivity",
-    "The Illumina Foundation", "Illumina", "Workday"
-];
+var matchingSupportedList = ["Adobe", "Apple", "AT&T", "Autodesk", "Backblaze", "BlackRock", "Blue Shield of California", "Ciena", "Cisco", "Delta Dental", "DocuSign", "Dropbox", "eBay", "Elasticsearch", "Electronic Arts", "Empower", "Equinix", "F5", "FalconX", "Gilead", "Google", "HPE", "Indeed", "Intuit", "Kaiser Permanente", "Keysight", "KLA", "Lumen", "McKesson", "Medtronic", "Netflix", "NVIDIA", "Okta", "Pega", "Salesforce", "SAP", "ServiceNow", "SPARK", "SurveyMonkey", "Synopsys", "T-Mobile", "TE Connectivity", "The Illumina Foundation", "Visa", "Walmart", "Wells Fargo", "Workday", "Zuora"];
 
 var currentUrlType = "ihf";
 
@@ -47,16 +24,42 @@ function getStoredEmployer() {
     return getEmployerCookie() || localStorage.getItem("ihf_employer_name") || "";
 }
 
+function employerNorm(name) {
+    return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function employerTokens(name) {
+    var s = employerNorm(name).replace(/([a-z0-9])&([a-z0-9])/g, "$1$2");
+    var parts = s.match(/[a-z0-9]+/g);
+    return parts ? parts : [];
+}
+
+function employerEntryMatches(company, entry) {
+    if (!String(company || "").trim() || !String(entry || "").trim()) return false;
+    if (employerNorm(company) === employerNorm(entry)) return true;
+    var entryTokens = employerTokens(entry);
+    if (!entryTokens.length) return false;
+    var companyTokens = employerTokens(company);
+    for (var i = 0; i < entryTokens.length; i++) {
+        if (companyTokens.indexOf(entryTokens[i]) === -1) return false;
+    }
+    return true;
+}
+
+function listMatchEmployers(name, list) {
+    if (!employerNorm(name)) return false;
+    var sorted = list.slice().sort(function (a, b) {
+        return employerNorm(b).length - employerNorm(a).length;
+    });
+    return sorted.some(function (e) { return employerEntryMatches(name, e); });
+}
+
 function isVpfMatch(name) {
-    if (!name) return false;
-    var lower = name.toLowerCase();
-    return vpfEmployerList.some(function(e) { return lower.includes(e.toLowerCase()); });
+    return listMatchEmployers(name, vpfEmployerList);
 }
 
 function isMatchingSupported(name) {
-    if (!name) return false;
-    var lower = name.toLowerCase();
-    return matchingSupportedList.some(function(e) { return lower.includes(e.toLowerCase()); });
+    return listMatchEmployers(name, matchingSupportedList);
 }
 
 function getMatchTier(name) {
